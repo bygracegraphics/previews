@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nady's Hair Studio · Lehigh Acres, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Tenor+Sans&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0806;
+  --parchment: #F5EFE1;
+  --blush: #EADFC4;
+  --rose: #C9A961;
+  --rose-dark: #8F7634;
+  --gold: #D4B873;
+  --gold-pale: #EEE0B8;
+  --smoke: #6B5E54;
+  --white: #FEFCF9;
+  --border: rgba(201,169,97,0.22);
+  --border-strong: rgba(201,169,97,0.5);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'DM Sans', sans-serif; background: var(--parchment); color: var(--ink); overflow-x: hidden; }
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025; pointer-events: none; z-index: 9999;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 3.5rem;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: rgba(247,242,236,0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 var(--border);
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.04em; color: var(--white); text-decoration: none; transition: color 0.3s; }
+.nav-logo.dark { color: var(--ink); }
+.nav-logo em { font-style: italic; color: var(--rose); }
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a { font-family: 'Tenor Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+nav.scrolled .nav-links a { color: var(--smoke); }
+nav.scrolled .nav-links a:hover { color: var(--rose); }
+.nav-book { background: rgba(255,255,255,0.1) !important; color: rgba(255,255,255,0.9) !important; padding: 0.55rem 1.4rem; font-family: 'Tenor Sans', sans-serif !important; font-size: 0.7rem !important; letter-spacing: 0.18em !important; border: 1px solid rgba(255,255,255,0.2) !important; transition: all 0.2s !important; }
+nav.scrolled .nav-book { background: var(--ink) !important; color: var(--parchment) !important; border-color: transparent !important; }
+.nav-book:hover { background: var(--rose) !important; border-color: var(--rose) !important; color: white !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+nav.scrolled .hamburger span { background: var(--ink); }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu { display: none; position: fixed; inset: 0; background: var(--parchment); z-index: 490; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-style: italic; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--rose); }
+
+/* HERO */
+.hero { min-height: 100vh; position: relative; display: flex; align-items: flex-end; overflow: hidden; background: var(--ink); }
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 65% 40%, rgba(201,169,97,0.22) 0%, transparent 55%),
+              radial-gradient(ellipse at 20% 80%, rgba(201,169,97,0.14) 0%, transparent 50%),
+              linear-gradient(135deg, #15110c 0%, #0a0806 100%);
+}
+.hero-decorline { position: absolute; top: 0; bottom: 0; left: 38%; width: 1px; background: linear-gradient(to bottom, transparent 5%, rgba(191,160,122,0.25) 30%, rgba(191,160,122,0.25) 70%, transparent 95%); }
+.hero-eyebrow-side { position: absolute; top: 50%; left: 1.8rem; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font-family: 'Tenor Sans', sans-serif; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(191,160,122,0.4); display: flex; align-items: center; gap: 0.8rem; }
+.hero-eyebrow-side::before { content: ''; display: block; width: 2.5rem; height: 1px; background: rgba(191,160,122,0.3); }
+.hero-content { position: relative; z-index: 2; width: 100%; padding: 0 3.5rem 6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: flex-end; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3.8rem, 7.5vw, 7rem); font-weight: 400; line-height: 0.95; color: var(--white); letter-spacing: -0.01em; margin-bottom: 2.5rem; }
+.hero-title em { font-style: italic; color: var(--rose); display: block; }
+.hero-cta-row { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.btn-hero { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--rose); color: var(--white); padding: 1rem 2.2rem; font-family: 'Tenor Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: background 0.25s, transform 0.2s; }
+.btn-hero:hover { background: var(--rose-dark); transform: translateY(-1px); }
+.btn-ghost-light { font-family: 'Tenor Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+.btn-ghost-light:hover { color: var(--gold); border-color: var(--gold); }
+.hero-right-block { display: flex; flex-direction: column; gap: 2.5rem; padding-bottom: 0.5rem; }
+.hero-tagline { font-size: 0.95rem; line-height: 1.85; color: rgba(255,255,255,0.4); font-weight: 300; border-left: 1px solid rgba(191,160,122,0.35); padding-left: 1.5rem; }
+.hero-stats { display: flex; gap: 3rem; }
+.hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 400; color: var(--gold); line-height: 1; }
+.hero-stat-label { font-family: 'Tenor Sans', sans-serif; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-top: 0.3rem; }
+.scroll-hint { position: absolute; bottom: 2.5rem; right: 3.5rem; display: flex; align-items: center; gap: 0.8rem; font-family: 'Tenor Sans', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+.scroll-line { width: 3rem; height: 1px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+.scroll-line::after { content: ''; position: absolute; left: -100%; top: 0; width: 100%; height: 100%; background: var(--gold); animation: scrollpulse 2s ease infinite; }
+@keyframes scrollpulse { 0% { left: -100%; } 100% { left: 100%; } }
+
+/* MARQUEE */
+.marquee-wrap { background: var(--ink); padding: 0.85rem 0; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(201,169,97,0.25); border-bottom: 1px solid rgba(201,169,97,0.25); }
+.marquee-inner { display: inline-flex; animation: marquee 22s linear infinite; }
+.marquee-item { font-family: 'Tenor Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); padding: 0 2.5rem; display: flex; align-items: center; gap: 2.5rem; }
+.marquee-item::after { content: '✦'; font-size: 0.45rem; opacity: 0.7; color: var(--gold); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+.sw { padding: 7rem 3.5rem; }
+.sw.dark { background: var(--ink); }
+.sw.light { background: var(--white); }
+.sw.blush-bg { background: #EFE6CD; }
+
+.eyebrow { font-family: 'Tenor Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--rose); display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem; }
+.eyebrow::before { content: ''; width: 2rem; height: 1px; background: var(--rose); flex-shrink: 0; }
+.eyebrow.lt { color: rgba(191,160,122,0.75); }
+.eyebrow.lt::before { background: rgba(191,160,122,0.75); }
+.h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.12; color: var(--ink); margin-bottom: 1.5rem; }
+.h2 em { font-style: italic; color: var(--rose); }
+.h2.lt { color: var(--white); }
+.h2.lt em { color: var(--gold); }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 7rem; align-items: center; }
+.about-photo { aspect-ratio: 3/4; background: #1a1410; position: relative; overflow: hidden; }
+.about-photo-inner { width: 100%; height: 100%; background: radial-gradient(ellipse at 40% 55%, rgba(201,169,97,0.22) 0%, transparent 65%); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.6rem; }
+.ph { font-family: 'Tenor Sans', sans-serif; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(191,160,122,0.3); text-align: center; }
+.phi { font-size: 2rem; opacity: 0.2; }
+.photo-tag { position: absolute; bottom: 1.8rem; right: 0; background: var(--rose); color: var(--white); font-family: 'Tenor Sans', sans-serif; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.55rem 1.1rem; }
+.about-body p { font-size: 0.93rem; line-height: 1.9; color: var(--smoke); font-weight: 300; margin-bottom: 1rem; }
+.about-body p strong { color: var(--ink); font-weight: 400; }
+.about-stats { display: flex; margin-top: 2.8rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.astat { flex: 1; padding: 1.5rem 1.5rem; border-right: 1px solid var(--border); text-align: center; }
+.astat:first-child { padding-left: 0; text-align: left; }
+.astat:last-child { border-right: none; }
+.sn { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 400; color: var(--rose); line-height: 1; }
+.sl { font-family: 'Tenor Sans', sans-serif; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--smoke); margin-top: 0.3rem; }
+
+/* SERVICES */
+.svc-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4.5rem; flex-wrap: wrap; gap: 1.5rem; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.svc { padding: 2.8rem 2.5rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; transition: background 0.3s; overflow: hidden; }
+.svc::before { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 2px; background: var(--rose); transition: width 0.4s ease; }
+.svc:hover::before { width: 100%; }
+.svc:hover { background: #FAF6F1; }
+.svc-num { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 400; color: rgba(201,169,97,0.14); line-height: 1; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+.svc-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 500; color: var(--ink); margin-bottom: 0.7rem; }
+.svc-desc { font-size: 0.83rem; line-height: 1.75; color: var(--smoke); font-weight: 300; margin-bottom: 1.8rem; }
+.svc-price { font-family: 'Tenor Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); }
+
+/* REVIEWS */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+.review { background: rgba(255,255,255,0.04); border: 1px solid rgba(191,160,122,0.13); padding: 2.5rem 2rem; position: relative; transition: border-color 0.3s, background 0.3s; }
+.review:hover { border-color: rgba(191,160,122,0.38); background: rgba(255,255,255,0.06); }
+.rqm { font-family: 'Playfair Display', serif; font-size: 5rem; line-height: 1; color: rgba(191,160,122,0.1); position: absolute; top: 1rem; right: 1.5rem; }
+.stars { display: flex; gap: 3px; margin-bottom: 1.4rem; }
+.stars span { color: var(--gold); font-size: 0.78rem; }
+.rbody { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.75; color: rgba(247,242,236,0.6); margin-bottom: 2rem; }
+.rwho { font-family: 'Tenor Sans', sans-serif; font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.rsrc { font-size: 0.72rem; color: rgba(255,255,255,0.18); margin-top: 0.2rem; }
+
+/* WAITLIST */
+.wl-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center; }
+.wl-info p { font-size: 0.9rem; line-height: 1.9; color: var(--smoke); font-weight: 300; margin-bottom: 2.5rem; }
+.perks { display: flex; flex-direction: column; gap: 0.9rem; }
+.perk { display: flex; align-items: flex-start; gap: 0.9rem; font-size: 0.85rem; color: var(--smoke); font-weight: 300; }
+.pdot { width: 6px; height: 6px; background: var(--rose); border-radius: 50%; flex-shrink: 0; margin-top: 0.45rem; }
+.form-card { background: var(--ink); padding: 3.5rem; position: relative; overflow: hidden; }
+.form-card::before { content: ''; position: absolute; top: 0; right: 0; width: 10rem; height: 10rem; background: radial-gradient(circle, rgba(201,169,97,0.16) 0%, transparent 70%); pointer-events: none; }
+.ftitle { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-style: italic; color: var(--white); margin-bottom: 0.4rem; }
+.fsub { font-size: 0.8rem; color: rgba(255,255,255,0.3); margin-bottom: 2.2rem; font-weight: 300; }
+.fields { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field label { font-family: 'Tenor Sans', sans-serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(191,160,122,0.65); }
+.field input, .field select, .field textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(191,160,122,0.18); color: var(--white); padding: 0.85rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 300; outline: none; transition: border-color 0.25s; width: 100%; appearance: none; -webkit-appearance: none; border-radius: 0; }
+.field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,0.18); }
+.field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(191,160,122,0.45)'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-color: rgba(255,255,255,0.05); padding-right: 2.5rem; cursor: pointer; color: rgba(255,255,255,0.7); }
+.field select option { background: #1a1410; color: var(--white); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: rgba(201,169,97,0.65); }
+.field textarea { resize: vertical; min-height: 80px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.btn-submit { width: 100%; background: var(--rose); color: var(--white); border: none; padding: 1.1rem; font-family: 'Tenor Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; transition: background 0.25s, transform 0.15s; margin-top: 0.5rem; }
+.btn-submit:hover { background: var(--rose-dark); transform: translateY(-1px); }
+.fnote { font-size: 0.7rem; color: rgba(255,255,255,0.18); margin-top: 1rem; text-align: center; font-weight: 300; }
+.success-msg { display: none; text-align: center; padding: 2rem 1rem; flex-direction: column; align-items: center; gap: 1.2rem; }
+.sicon { width: 3.5rem; height: 3.5rem; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--gold); }
+.success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; color: var(--white); }
+.success-msg p { font-size: 0.83rem; color: rgba(255,255,255,0.35); font-weight: 300; }
+
+/* BOOKING BANNER */
+.bk-banner { background: var(--ink); padding: 5.5rem 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: 3rem; flex-wrap: wrap; position: relative; overflow: hidden; }
+.bk-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(201,169,97,0.18) 0%, transparent 60%); pointer-events: none; }
+.bk-banner > * { position: relative; z-index: 1; }
+.bk-text .eyebrow { color: var(--gold); }
+.bk-text .eyebrow::before { background: var(--gold); }
+.bk-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--white); line-height: 1.1; }
+.bk-text h2 em { font-style: italic; color: var(--gold); }
+.bk-right { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; flex-shrink: 0; }
+.btn-white { display: inline-block; background: var(--gold); color: var(--ink); padding: 1.1rem 2.5rem; font-family: 'Tenor Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+.btn-white:hover { background: var(--gold-pale); }
+.bk-details { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+.bkd-label { font-family: 'Tenor Sans', sans-serif; font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(212,184,115,0.6); }
+.bkd-val { font-size: 0.82rem; color: rgba(255,255,255,0.82); font-weight: 300; margin-top: 0.2rem; }
+
+/* FOOTER */
+footer { background: #0a0806; padding: 5rem 3.5rem 2.5rem; }
+.footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; }
+.flogo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; color: var(--white); margin-bottom: 1rem; letter-spacing: 0.03em; }
+.flogo em { font-style: italic; color: var(--rose); }
+.ftagline { font-size: 0.82rem; line-height: 1.75; color: rgba(255,255,255,0.25); font-weight: 300; max-width: 18rem; margin-bottom: 2rem; }
+.fsocials { display: flex; gap: 0.8rem; }
+.fsoc { width: 2.2rem; height: 2.2rem; border: 1px solid rgba(191,160,122,0.18); display: flex; align-items: center; justify-content: center; color: rgba(191,160,122,0.55); text-decoration: none; font-family: 'Tenor Sans', sans-serif; font-size: 0.62rem; transition: all 0.2s; }
+.fsoc:hover { background: var(--rose); border-color: var(--rose); color: var(--white); }
+.fcol h5 { font-family: 'Tenor Sans', sans-serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(191,160,122,0.55); margin-bottom: 1.4rem; }
+.fcol ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.fcol ul li a { font-size: 0.82rem; color: rgba(255,255,255,0.28); text-decoration: none; font-weight: 300; transition: color 0.2s; }
+.fcol ul li a:hover { color: var(--gold); }
+.footer-btm { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.fcopy { font-size: 0.7rem; color: rgba(255,255,255,0.16); font-weight: 300; letter-spacing: 0.05em; }
+
+/* ANIMATIONS */
+.fi { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fi.vis { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .about-photo { max-height: 55vw; aspect-ratio: unset; }
+  .wl-wrap { grid-template-columns: 1fr; gap: 3.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (max-width: 768px) {
+  nav { padding: 1.1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-eyebrow-side { display: none; }
+  .hero-content { grid-template-columns: 1fr; padding: 0 1.5rem 5rem; gap: 2.5rem; }
+  .hero-title { font-size: clamp(3rem, 13vw, 4.5rem); }
+  .hero-stats { gap: 1.8rem; }
+  .scroll-hint { display: none; }
+  .sw { padding: 5rem 1.5rem; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .svc-header { flex-direction: column; align-items: flex-start; }
+  .bk-banner { flex-direction: column; align-items: flex-start; }
+  .bk-right { width: 100%; }
+  .btn-white { width: 100%; text-align: center; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  footer { padding: 3.5rem 1.5rem 2rem; }
+  .form-card { padding: 2rem 1.5rem; }
+  .two-col { grid-template-columns: 1fr; }
+  .about-stats { flex-direction: column; }
+  .astat { border-right: none; border-bottom: 1px solid var(--border); padding: 1.2rem 0; text-align: left; }
+  .astat:last-child { border-bottom: none; }
+  .hero-decorline { left: 55%; }
+}
+@media (max-width: 480px) {
+  .hero-cta-row { flex-direction: column; align-items: flex-start; }
+  .btn-hero { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo" id="navLogo">Nady's <em>Hair</em> Studio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#waitlist">Waitlist</a></li>
+    <li><a href="https://booksy.com/en-us/856568_nadyshairstudio-llc_hair-salon_15821_lehigh-acres" target="_blank" class="nav-book">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#waitlist" onclick="closeMobile()">Waitlist</a>
+  <a href="https://booksy.com/en-us/856568_nadyshairstudio-llc_hair-salon_15821_lehigh-acres" target="_blank" onclick="closeMobile()">Book Now →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-decorline"></div>
+  <div class="hero-eyebrow-side">Lehigh Acres · Florida · Since 2021</div>
+  <div class="hero-content">
+    <div>
+      <h1 class="hero-title">Your Hair.<br><em>Elevated.</em></h1>
+      <div class="hero-cta-row">
+        <a href="https://booksy.com/en-us/856568_nadyshairstudio-llc_hair-salon_15821_lehigh-acres" target="_blank" class="btn-hero">Book an Appointment</a>
+        <a href="#waitlist" class="btn-ghost-light">Join Waitlist</a>
+      </div>
+    </div>
+    <div class="hero-right-block">
+      <p class="hero-tagline">Braids, locs, sew-ins, color treatments and protective styles — crafted with precision and care by Nady in Lehigh Acres, FL. Every client leaves feeling confident and beautiful.</p>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num">5★</div><div class="hero-stat-label">Booksy Rating</div></div>
+        <div><div class="hero-stat-num">3+</div><div class="hero-stat-label">Years Open</div></div>
+        <div><div class="hero-stat-num">2</div><div class="hero-stat-label">Locations</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Braids</span><span class="marquee-item">Sew-Ins</span><span class="marquee-item">Locs</span><span class="marquee-item">Color Treatments</span><span class="marquee-item">Extensions</span><span class="marquee-item">Natural Hair</span><span class="marquee-item">Edge Styling</span><span class="marquee-item">Protective Styles</span><span class="marquee-item">Cuts & Styling</span>
+    <span class="marquee-item">Braids</span><span class="marquee-item">Sew-Ins</span><span class="marquee-item">Locs</span><span class="marquee-item">Color Treatments</span><span class="marquee-item">Extensions</span><span class="marquee-item">Natural Hair</span><span class="marquee-item">Edge Styling</span><span class="marquee-item">Protective Styles</span><span class="marquee-item">Cuts & Styling</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sw light" id="about">
+  <div class="about-grid">
+    <div class="about-photo fi">
+      <div class="about-photo-inner">
+        <div class="phi">📸</div>
+        <div class="ph">Add photo of Nady here</div>
+      </div>
+      <div class="photo-tag">Est. 2021 · Lehigh Acres</div>
+    </div>
+    <div class="about-body fi">
+      <div class="eyebrow">About the Studio</div>
+      <h2 class="h2">Where Every Client<br><em>Feels at Home</em></h2>
+      <p><strong>Nady's Hair Studio</strong> is Lehigh Acres' premier destination for exceptional hair care — led by Nady, known for her warm personality, meticulous technique, and genuine passion for the craft.</p>
+      <p>From knotless braids and locs to full color transformations and sew-in extensions, every service is delivered with the attention your hair deserves. She truly listens and delivers exactly what you want.</p>
+      <p>Her space is clean, welcoming, and free of harsh chemical smells — a place where you can relax and trust you're in expert hands. Two locations in Lehigh Acres with 24/7 online booking.</p>
+      <div class="about-stats">
+        <div class="astat"><div class="sn">5★</div><div class="sl">Avg. Rating</div></div>
+        <div class="astat"><div class="sn">3+</div><div class="sl">Years Open</div></div>
+        <div class="astat"><div class="sn">2</div><div class="sl">Locations</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sw" id="services">
+  <div class="svc-header fi">
+    <div>
+      <div class="eyebrow">What We Offer</div>
+      <h2 class="h2">Our <em>Services</em></h2>
+    </div>
+    <a href="https://booksy.com/en-us/856568_nadyshairstudio-llc_hair-salon_15821_lehigh-acres" target="_blank" class="btn-hero">Book Any Service</a>
+  </div>
+  <div class="svc-grid">
+    <div class="svc fi"><div class="svc-num">01</div><div class="svc-name">Braids & Locs</div><div class="svc-desc">Box braids, knotless braids, medium braids, faux locs and more. Neat, precise, long-lasting protective styles built to keep your hair healthy.</div><div class="svc-price">Book for pricing</div></div>
+    <div class="svc fi"><div class="svc-num">02</div><div class="svc-name">Sew-Ins & Extensions</div><div class="svc-desc">Natural-looking volume and length with professional sew-in installs. Please bring your hair extensions. Call for a consultation first.</div><div class="svc-price">Consultation required</div></div>
+    <div class="svc fi"><div class="svc-num">03</div><div class="svc-name">Color Treatments</div><div class="svc-desc">Expert color, highlights, and treatments crafted to your hair type and goals — from subtle tones to bold transformations.</div><div class="svc-price">Consultation required</div></div>
+    <div class="svc fi"><div class="svc-num">04</div><div class="svc-name">Cuts & Styling</div><div class="svc-desc">Precision cuts and professional styling for all hair types and textures. Walk out looking and feeling your very best.</div><div class="svc-price">Book for pricing</div></div>
+    <div class="svc fi"><div class="svc-num">05</div><div class="svc-name">Natural Hair Care</div><div class="svc-desc">Volume treatments, edge styling, and protective styles designed to nourish and preserve your natural hair. Premium in-studio products also available.</div><div class="svc-price">Varies by service</div></div>
+    <div class="svc fi"><div class="svc-num">06</div><div class="svc-name">Hair Products</div><div class="svc-desc">Premium braid gels, Shea Butter mousses, edge control, and more — available in-studio to maintain your style at home.</div><div class="svc-price">Available in-salon</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sw dark" id="reviews">
+  <div class="fi">
+    <div class="eyebrow lt">Client Love</div>
+    <h2 class="h2 lt">What They're <em>Saying</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review fi">
+      <div class="rqm">"</div>
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <div class="rbody">I've had my hair braided at several places and they never really listened — but she did. I asked for less tight braids and woke up with minimal tension. They're neat, precise, and very clean. Her space doesn't have that harsh chemical smell either.</div>
+      <div class="rwho">Verified Client</div><div class="rsrc">via Booksy</div>
+    </div>
+    <div class="review fi">
+      <div class="rqm">"</div>
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <div class="rbody">Mrs. Nady nailed the look I was going for. Felt like home in her shop — so much that I was falling asleep while she worked her magic. Her prices are more affordable than others in the neighborhood too.</div>
+      <div class="rwho">Verified Client</div><div class="rsrc">via Booksy</div>
+    </div>
+    <div class="review fi">
+      <div class="rqm">"</div>
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <div class="rbody">Her work ethic is impeccable, painless, and her time management to complete the job exceeded my expectations. Nady's studio and personality is very professional. Highly recommend.</div>
+      <div class="rwho">Verified Client</div><div class="rsrc">via Booksy</div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="sw blush-bg" id="waitlist">
+  <div class="wl-wrap">
+    <div class="wl-info fi">
+      <div class="eyebrow">Can't Get In?</div>
+      <h2 class="h2">Join the <em>Waitlist</em></h2>
+      <p>Nady's calendar fills up fast — especially during peak seasons. Join the waitlist and you'll be the first to know when a spot opens up that matches your schedule and desired service.</p>
+      <div class="perks">
+        <div class="perk"><div class="pdot"></div><span>Get notified the moment a cancellation opens up</span></div>
+        <div class="perk"><div class="pdot"></div><span>Priority booking for your preferred service</span></div>
+        <div class="perk"><div class="pdot"></div><span>No commitment — just express your interest</span></div>
+        <div class="perk"><div class="pdot"></div><span>Works for both Lehigh Acres locations</span></div>
+      </div>
+    </div>
+    <div class="form-card fi">
+      <div id="formContent">
+        <div class="ftitle">Reserve Your Spot</div>
+        <div class="fsub">We'll reach out as soon as something opens up.</div>
+        <div class="fields">
+          <div class="two-col">
+            <div class="field"><label>First Name</label><input type="text" id="fname" placeholder="Your name" /></div>
+            <div class="field"><label>Last Name</label><input type="text" id="lname" placeholder="Last name" /></div>
+          </div>
+          <div class="field"><label>Phone Number</label><input type="tel" id="phone" placeholder="(239) 000-0000" /></div>
+          <div class="field"><label>Email Address</label><input type="email" id="email" placeholder="your@email.com" /></div>
+          <div class="field">
+            <label>Service You're Interested In</label>
+            <select id="service">
+              <option value="" disabled selected>Select a service…</option>
+              <option>Braids / Knotless Braids</option>
+              <option>Locs / Faux Locs</option>
+              <option>Sew-In / Extensions</option>
+              <option>Color Treatment</option>
+              <option>Cut & Style</option>
+              <option>Natural Hair Care</option>
+              <option>Other / Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Preferred Location</label>
+            <select id="location">
+              <option value="" disabled selected>Select location…</option>
+              <option>5513 8th St W STE 4, Lehigh Acres</option>
+              <option>5781 Lee Blvd Unit 206, Lehigh Acres</option>
+              <option>Either location works</option>
+            </select>
+          </div>
+          <div class="field"><label>Additional Notes (optional)</label><textarea id="notes" placeholder="e.g. preferred days, hair length, specific style…"></textarea></div>
+        </div>
+        <button class="btn-submit" onclick="submitWaitlist()">Join the Waitlist →</button>
+        <div class="fnote">Your info stays private — we'll only use it to contact you about appointments.</div>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <div class="sicon">✓</div>
+        <h3>You're on the list!</h3>
+        <p>We'll reach out as soon as a spot opens up for you. Thank you for your patience!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING BANNER -->
+<div class="bk-banner">
+  <div class="bk-text">
+    <div class="eyebrow">Ready Now?</div>
+    <h2>Book Your Appointment<br><em>Online, Any Time</em></h2>
+  </div>
+  <div class="bk-right">
+    <a href="https://booksy.com/en-us/856568_nadyshairstudio-llc_hair-salon_15821_lehigh-acres" target="_blank" class="btn-white">Book on Booksy →</a>
+    <div class="bk-details">
+      <div><div class="bkd-label">Location 1</div><div class="bkd-val">5513 8th St W STE 4</div></div>
+      <div><div class="bkd-label">Location 2</div><div class="bkd-val">5781 Lee Blvd Unit 206</div></div>
+      <div><div class="bkd-label">Email</div><div class="bkd-val">nadyshairtudio@gmail.com</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="flogo">Nady's <em>Hair</em> Studio</div>
+      <div class="ftagline">Premier hair care in Lehigh Acres, FL. Braids, locs, sew-ins, color, and more — delivered with passion, precision, and care.</div>
+      <div class="fsocials">
+        <a href="https://www.instagram.com/nadys.hairstudio/" target="_blank" class="fsoc">IG</a>
+        <a href="https://booksy.com/en-us/856568_nadyshairstudio-llc_hair-salon_15821_lehigh-acres" target="_blank" class="fsoc">B</a>
+        <a href="mailto:nadyshairtudio@gmail.com" class="fsoc">✉</a>
+      </div>
+    </div>
+    <div class="fcol"><h5>Navigate</h5><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#waitlist">Waitlist</a></li></ul></div>
+    <div class="fcol"><h5>Book</h5><ul><li><a href="https://booksy.com/en-us/856568_nadyshairstudio-llc_hair-salon_15821_lehigh-acres" target="_blank">Book on Booksy</a></li><li><a href="mailto:nadyshairtudio@gmail.com">Email Us</a></li><li><a href="#waitlist">Join Waitlist</a></li></ul></div>
+    <div class="fcol"><h5>Locations</h5><ul><li><a href="#">5513 8th St W STE 4<br>Lehigh Acres, FL 33971</a></li><li><a href="#">5781 Lee Blvd Unit 206<br>Lehigh Acres, FL 33971</a></li></ul></div>
+  </div>
+  <div class="footer-btm">
+    <div class="fcopy">© 2025 Nady's Hair Studio LLC · Lehigh Acres, Florida</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  const navLogo = document.getElementById('navLogo');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 60;
+    nav.classList.toggle('scrolled', scrolled);
+    navLogo.classList.toggle('dark', scrolled);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Fade-in on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  // Waitlist submit
+  function submitWaitlist() {
+    const fname = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('service').value;
+    if (!fname || !phone || !email || !service) {
+      alert('Please fill in your name, phone, email, and service selection.');
+      return;
+    }
+    document.getElementById('formContent').style.display = 'none';
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'flex';
+  }
+</script>
+</body>
+</html>
